@@ -19,7 +19,8 @@ module AppleAuth
     end
 
     def validate!
-      JWT::ClaimsValidator.new(decoded_jwt).validate! && validate_sub! && jwt_conditions_validate!
+      JWT::Claims.verify_payload!(decoded_jwt, :numeric)
+      validate_sub! && jwt_conditions_validate!
     rescue JWT::InvalidPayload => e
       raise JWTValidationError, e.message
     end
